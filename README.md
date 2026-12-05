@@ -4,6 +4,14 @@ Back up your EVE layout and exported overviews on your Windows PC. From the make
 
 **[📥 Download Orbital.exe for Windows 📥](https://github.com/wintermute1337/eve-orbital-profile-backup/raw/233cb0b2ec28d200ebc61b296999a04be62c2adb/downloads/Orbital.exe)**
 
+## Security checks
+
+[![CodeQL source scan status](https://github.com/wintermute1337/eve-orbital-profile-backup/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/wintermute1337/eve-orbital-profile-backup/actions/workflows/codeql.yml)
+
+GitHub CodeQL scans the C# application with its extended security queries when the app source or build changes, on pull requests, and weekly. Open a completed run to see the commit and reported finding count in the job summary. The badge tracks workflow execution. This automated check covers source code; Windows SmartScreen separately evaluates the downloaded executable and its publisher.
+
+The [first scan of the Windows preview source](https://github.com/wintermute1337/eve-orbital-profile-backup/actions/runs/47577673358) reported **0 findings**.
+
 ## Your first backup
 
 Extract the preview ZIP, then open `out\Orbital.exe`. If you downloaded the standalone executable, open it directly.
@@ -57,12 +65,6 @@ Application logic is in `Orbital.cs`. Run these commands in PowerShell from the 
 ```
 
 The build invokes the Windows .NET Framework compiler. Tests use temporary synthetic files for both supported snapshot types.
-
-## Security checks
-
-[![CodeQL source scan status](https://github.com/wintermute1337/eve-orbital-profile-backup/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/wintermute1337/eve-orbital-profile-backup/actions/workflows/codeql.yml)
-
-GitHub CodeQL scans the C# application with its extended security queries when the app source or build changes, on pull requests, and weekly. Open a completed run to see the commit and reported finding count in the job summary. The badge tracks workflow execution. This automated check covers source code; Windows SmartScreen separately evaluates the downloaded executable and its publisher.
 
 ## Verify a GitHub release
 
