@@ -58,6 +58,12 @@ Application logic is in `Orbital.cs`. Run these commands in PowerShell from the 
 
 The build invokes the Windows .NET Framework compiler. Tests use temporary synthetic files for both supported snapshot types.
 
+## Security checks
+
+[![CodeQL source scan status](https://github.com/wintermute1337/eve-orbital-profile-backup/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/wintermute1337/eve-orbital-profile-backup/actions/workflows/codeql.yml)
+
+GitHub CodeQL scans the C# application with its extended security queries when the app source or build changes, on pull requests, and weekly. Open a completed run to see the commit and reported finding count in the job summary. The badge tracks workflow execution. This automated check covers source code; Windows SmartScreen separately evaluates the downloaded executable and its publisher.
+
 ## Verify a GitHub release
 
 The included workflow builds and tests source on Windows. Pushing a version tag beginning with `v` to a public GitHub repository triggers a release with the executable, its SHA-256 checksum and a GitHub build provenance attestation. To verify a published binary, use the repository name shown below.
