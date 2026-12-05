@@ -1,0 +1,45 @@
+name: CodeQL source scan
+on:
+  push:
+    branches: [main]
+    paths:
+      - '**/*.cs'
+      - 'build.ps1'
+      - '.github/workflows/codeql.yml'
+  pull_request:
+  schedule:
+    - cron: '17 9 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  scan:
+    runs-on: windows-2022
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: github/codeql-action/init@915412ff23e8b7659517e607487dbeae018f2934
+        with:
+          languages: csharp
+          build-mode: manual
+          queries: security-extended
+      - run: ./build.ps1
+      - uses: github/codeql-action/analyze@915412ff23e8b7659517e607487dbeae018f2934
+        with:
+          output: sarif
+      - name: Publish source scan finding count
+        shell: pwsh
+        run: |
+          $reports = @(Get-ChildItem sarif -Filter *.sarif -Recurse)
+          if (!$reports.Count) { throw 'No scan report found' }
+          $findings = @(foreach ($report in $reports) {
+            $scan = Get-Content -Raw $report.FullName | ConvertFrom-Json
+            foreach ($run in $scan.runs) { foreach ($result in $run.results) { $result } }
+          })
+          $summary = "CodeQL C# source scan (security-extended) reported $($findings.Count) findings for commit $env:GITHUB_SHA."
+          Write-Output $summary
+          Add-Content $env:GITHUB_STEP_SUMMARY $summary
