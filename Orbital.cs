@@ -15,7 +15,7 @@ internal static class Snapshots
     // Copy only top-level client settings or explicitly exported overview files.
     internal static bool Allowed(string name, bool overview)
     {
-        string pattern = overview ? @"^[\w .()-]+\.(yaml|yml|xml)$" : @"^[\w .()-]+\.(dat|ini)$";
+        string pattern = overview ? @"^[\w .()-]+\.(yaml|yml|xml)$" : @"^[\w .()-]+\.(dat|ini|yaml|yml)$";
         return name.Length < 240 && Regex.IsMatch(name, pattern, RegexOptions.IgnoreCase)
             && !Regex.IsMatch(name, @"^(con|prn|aux|nul|com[1-9]|lpt[1-9])(\.|$)", RegexOptions.IgnoreCase);
     }
@@ -392,6 +392,10 @@ internal sealed class Orbital : Form
                         throw new IOException("Open EVE once on this PC, close it, then click Refresh to find its settings.");
                     target = Path.Combine(Path.GetDirectoryName(SelectedPath), "settings_" + profileName);
                     preview = "Create a new launcher profile named " + profileName + " beside " + ProfileLabel(SelectedPath) + ".";
+                    preview += names.Contains("profile/core_public_.yaml", StringComparer.OrdinalIgnoreCase)
+                        ? "\n\nThis backup includes core_public_.yaml with saved client preferences."
+                        : "\n\nThis backup has no core_public_.yaml. It may be an older backup or the source profile may lack that file.";
+                    preview += " For the closest window placement, use the original game window size and UI scale, especially on a different monitor.";
                 }
                 if (overviews > 0) preview += "\nRestore " + overviews + " overview exports to Documents\\EVE\\Overview. Existing files are kept.";
                 if (MessageBox.Show(this, preview.Trim(), "Restore backup?", MessageBoxButtons.OKCancel) != DialogResult.OK) return;

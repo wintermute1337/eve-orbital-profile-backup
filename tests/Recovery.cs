@@ -46,12 +46,22 @@ internal static class RecoveryTest
             }
             string combined = Path.Combine(root, "combined.zip");
             string savedExports = Path.Combine(root, "Overview");
+            string profile = Path.Combine(root, "settings_Default");
+            const string displayFile = "core_public_.yaml";
+            byte[] displayBytes = System.Text.Encoding.UTF8.GetBytes("exampleResolution: [3440, 1440]\r\n");
+            File.WriteAllBytes(Path.Combine(profile, displayFile), displayBytes);
+            File.WriteAllText(Path.Combine(profile, "preferences.YML"), "sample");
+            File.WriteAllText(Path.Combine(savedExports, displayFile), "separate overview");
             Snapshots.Save(Path.Combine(root, "settings_Default"), savedExports, combined);
             File.WriteAllText(Path.Combine(savedExports, "FW main.yaml"), "existing");
             using (var stream = File.OpenRead(combined))
             using (var archive = new ZipArchive(stream)) {
                 string recovered = Path.Combine(root, "settings_Test");
                 Snapshots.Restore(archive, recovered, savedExports);
+                if (!File.ReadAllBytes(Path.Combine(recovered, displayFile)).SequenceEqual(displayBytes)
+                    || File.ReadAllText(Path.Combine(recovered, "preferences.YML")) != "sample"
+                    || File.ReadAllText(Path.Combine(savedExports, "core_public_ (1).yaml")) != "separate overview")
+                    throw new Exception("Profile YAML and overview exports must restore to their own folders.");
                 if (!File.ReadAllBytes(Path.Combine(recovered, "core_char_123.dat")).SequenceEqual(File.ReadAllBytes(Path.Combine(savedExports, "FW main (1).yaml")))
                     || File.ReadAllText(Path.Combine(savedExports, "FW main.yaml")) != "existing")
                     throw new Exception("Combined recovery or collision handling failed.");
