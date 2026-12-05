@@ -392,8 +392,11 @@ internal sealed class Orbital : Form
                 if (MessageBox.Show(this, preview.Trim(), "Restore backup?", MessageBoxButtons.OKCancel) != DialogResult.OK) return;
                 Snapshots.Restore(archive, target, exports);
                 Discover();
-                string next = layouts > 0 ? "Restart the EVE launcher and select " + profileName + "." : "";
-                if (overviews > 0) next += "\nYour overview exports are available to import in EVE.";
+                string next = layouts > 0
+                    ? "In the EVE launcher, select your account and open its Settings tab. Under Choose Profile, select "
+                        + profileName + ", then launch EVE.\n\nIf the profile is missing, try fully quitting and reopening the launcher."
+                    : "For this overview-only restore, skip the launcher step.";
+                if (overviews > 0) next += "\n\nImport the restored overview exports from inside EVE.";
                 status.Text = "Backup restored.";
                 MessageBox.Show(this, next.Trim(), "Backup restored");
             }

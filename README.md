@@ -13,7 +13,11 @@ Extract the preview ZIP, then open `out\Orbital.exe`. If you downloaded the stan
 
 ## Restore a backup
 
-Click **Restore backup**, choose the dated ZIP you want, and review the destination. If the backup contains a layout, Orbital creates a new profile beside the selected one. Restart the launcher and choose the recovered profile to try it. Restored overview exports are available to import in EVE. When a filename is already taken, Orbital saves a numbered copy.
+Click **Restore backup**, choose your dated ZIP, review the destination, and confirm.
+
+**To use a restored layout**, select your account in the EVE launcher and open its **Settings** tab. Under **Choose Profile**, select the `Recovered_…` profile named in Orbital’s confirmation, then launch EVE. Orbital creates this profile alongside your existing one. If the recovered name is missing from the list, try fully quitting and reopening the launcher, then check **Choose Profile** again.
+
+**To use restored overview exports**, import the files from inside EVE. Orbital puts them in `Documents\EVE\Overview` and saves a numbered copy if a filename is already taken. For an overview-only restore, skip the launcher step.
 
 ## Common questions
 
