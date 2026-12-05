@@ -6,9 +6,9 @@ Back up your EVE layout and exported overviews on your Windows PC. From the make
 
 ## Security checks
 
-[![CodeQL source scan status](https://github.com/wintermute1337/eve-orbital-profile-backup/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/wintermute1337/eve-orbital-profile-backup/actions/workflows/codeql.yml)
+[![CodeQL source scan status](https://github.com/wintermute1337/eve-orbital-profile-backup/actions/workflows/codeql.yml/badge.svg?branch=main&event=push)](https://github.com/wintermute1337/eve-orbital-profile-backup/actions/workflows/codeql.yml)
 
-GitHub CodeQL scans the C# application with its extended security queries when the app source or build changes, on pull requests, and weekly. Open a completed run to see the commit and reported finding count in the job summary. The badge tracks workflow execution. This automated check covers source code; Windows SmartScreen separately evaluates the downloaded executable and its publisher.
+GitHub CodeQL scans the C# application with its extended security queries when the app source or build changes, on pull requests, and weekly. Open a completed run to see the commit and reported finding count in the job summary. The badge shows whether the latest push scan completed successfully. This automated check covers source code; Windows SmartScreen separately evaluates the downloaded executable and its publisher.
 
 The [first scan of the Windows preview source](https://github.com/wintermute1337/eve-orbital-profile-backup/actions/runs/47577673358) reported **0 findings**.
 
