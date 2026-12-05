@@ -263,7 +263,7 @@ internal sealed class Orbital : Form
 
     void ShowAbout()
     {
-        using (var dialog = new Form { Text = "About Orbital", Font = Font, BackColor = Canvas, ForeColor = Ink,
+        using (var dialog = new Form { Text = "About Orbital", Icon = this.Icon, Font = Font, BackColor = Canvas, ForeColor = Ink,
             StartPosition = FormStartPosition.CenterParent, FormBorderStyle = FormBorderStyle.FixedDialog,
             MaximizeBox = false, MinimizeBox = false, ShowInTaskbar = false, ClientSize = new Size(320, 96) }) {
             const string prefix = "From the maker of ";
