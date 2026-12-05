@@ -2,7 +2,7 @@
 
 Back up your EVE layout and exported overviews on your Windows PC. From the maker of [CaldariFW.com](https://caldarifw.com).
 
-**[📥 Download Orbital.exe for Windows 📥](https://github.com/wintermute1337/eve-orbital-profile-backup/raw/e047a9f9b7300ae21543bb191f4bb1b8400df10d/downloads/Orbital.exe)**
+**[📥 Download Orbital.exe for Windows 📥](https://github.com/wintermute1337/eve-orbital-profile-backup/raw/233cb0b2ec28d200ebc61b296999a04be62c2adb/downloads/Orbital.exe)**
 
 ## Your first backup
 
