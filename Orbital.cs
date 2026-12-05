@@ -176,6 +176,7 @@ internal sealed class Orbital : Form
     Orbital()
     {
         Text = "Orbital | EVE layout backups";
+        Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Font = new Font("Segoe UI", 10);
         BackColor = Canvas;
         ForeColor = Ink;
@@ -192,17 +193,9 @@ internal sealed class Orbital : Form
         var header = new Panel { Dock = DockStyle.Fill };
         header.Paint += delegate(object sender, PaintEventArgs e) {
             var g = e.Graphics;
-            g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
             using (var line = new Pen(Color.FromArgb(68, 78, 78)))
-            using (var ring = new Pen(Accent, 2))
-            using (var dot = new SolidBrush(Accent)) {
                 g.DrawLine(line, 0, header.Height - 3, header.Width, header.Height - 3);
-                g.TranslateTransform(27, 31);
-                g.RotateTransform(-30);
-                g.DrawEllipse(ring, -14, -14, 28, 28);
-                g.DrawEllipse(ring, -25, -7, 50, 14);
-                g.FillEllipse(dot, 17, -8, 7, 7);
-            }
+            if (Icon != null) g.DrawIcon(Icon, new Rectangle(0, 5, 54, 54));
         };
         header.Controls.Add(new Label { Text = "Orbital", AutoSize = true, Location = new Point(62, 0), Font = new Font("Segoe UI", 22, FontStyle.Bold) });
         header.Controls.Add(new Label { Text = "EVE layout backups", AutoSize = true, ForeColor = Muted, Location = new Point(65, 41) });
