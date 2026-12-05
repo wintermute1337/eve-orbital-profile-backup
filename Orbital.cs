@@ -202,7 +202,17 @@ internal sealed class Orbital : Form
         var about = new LinkLabel { Text = "About", AutoSize = true, LinkColor = Accent, ActiveLinkColor = Ink,
             AccessibleName = "About Orbital" };
         header.Controls.Add(about);
-        header.Resize += delegate { about.Location = new Point(header.ClientSize.Width - about.Width - 4, 19); };
+        var readme = new Button { Text = "README", AutoSize = true, FlatStyle = FlatStyle.Flat,
+            ForeColor = Accent, AccessibleName = "Open Orbital README on GitHub" };
+        readme.Click += delegate {
+            Run(delegate { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
+                "https://github.com/wintermute1337/eve-orbital-profile-backup#readme") { UseShellExecute = true }); });
+        };
+        header.Controls.Add(readme);
+        header.Resize += delegate {
+            about.Location = new Point(header.ClientSize.Width - about.Width - 4, 19);
+            readme.Location = new Point(about.Left - readme.Width - 12, 19 + (about.Height - readme.Height) / 2);
+        };
         about.LinkClicked += delegate { Run(ShowAbout); };
         panel.Controls.Add(header);
 
