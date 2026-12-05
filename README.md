@@ -11,6 +11,18 @@ Extract the preview ZIP, then open `out\Orbital.exe`. If you downloaded the stan
 1. Close EVE and open Orbital. If you have several launcher profiles, choose the one you want to save. Orbital shows how many layout files and exported overviews it found.
 2. Click **Back up now**. Orbital saves a dated ZIP in your local Windows user folder. **Open backup folder** takes you directly to your copies.
 
+## What does Orbital save?
+
+Each ZIP combines two sources: the **one launcher profile you select** and the **overview exports already in this Windows user's Documents folder**. The file list in Orbital shows what will go into the backup.
+
+| What you want to keep | What the backup contains |
+| --- | --- |
+| In-game window placement and UI layout | Orbital copies supported top-level `.dat` and `.ini` files from the selected `settings_*` folder. These include character settings (`core_char_<ID>.dat`) and account settings (`core_user_<ID>.dat`) when present. If several pilots use that profile, their files travel together with their original IDs. Restoring creates a new launcher profile for use with those same accounts and characters. |
+| Graphics quality, display mode, monitor or resolution | Expect to check these manually after restoring. Orbital skips YAML files inside the launcher profile, including `core_public_.yaml`, which can hold display settings. It also skips settings in other folders. A complete graphics or resolution restore is outside the current backup scope. |
+| Overview tabs, filters and presets | For a copy you can import later, **export your overview in EVE first**. Orbital picks up supported `.yaml`, `.yml` and `.xml` files in `Documents\EVE\Overview` across launcher profiles. Each export reflects the setup at the time you exported it. After changing your tabs, export again before backing up. |
+
+**If Orbital shows “0 exported overviews,”** you can still back up your profile and its layout files. The ZIP will have no standalone overview to import. The position of your overview window is part of the UI layout; the tabs and filters displayed inside it are the overview configuration. CCP describes those settings as account-wide and says an export includes all configured tabs. [CCP's overview guide](https://support.eveonline.com/hc/en-us/articles/203273831-Overview-Settings)
+
 ## Restore a backup
 
 Click **Restore backup**, choose your dated ZIP, review the destination, and confirm.
@@ -29,7 +41,7 @@ Click **Restore backup**, choose your dated ZIP, review the destination, and con
 - **Why does Orbital show zero exported overviews?** It counts files you exported from EVE. To include a separate overview file, export it in EVE, close the client, and click **Refresh**. You can still back up the layout files shown.
 - **Why is my profile missing?** Launch EVE with that profile on this Windows account, close the client, then click **Refresh**.
 
-Each manual backup includes the selected profile’s supported DAT and INI files and the available YAML, YML and XML exports from Documents\EVE\Overview. Export your overview in EVE if you want a standalone overview file. When only overview exports are found, Orbital can back those up on their own. Older single-source ZIPs can also be restored. Backups are ordinary, unencrypted ZIPs in %LOCALAPPDATA%\Orbital\Backups.
+When only overview exports are found, Orbital can back those up on their own. Older single-source ZIPs can also be restored. Backups are ordinary, unencrypted ZIPs in `%LOCALAPPDATA%\Orbital\Backups`.
 
 Orbital uses Windows Forms on 64-bit Windows with .NET Framework 4.8 and runs as the current user. In-game verification of recovered profiles is pending.
 ## Inspect and build
