@@ -17,6 +17,10 @@ Click **Restore backup**, choose your dated ZIP, review the destination, and con
 
 **To use a restored layout**, select your account in the EVE launcher and open its **Settings** tab. Under **Choose Profile**, select the `Recovered_…` profile named in Orbital’s confirmation, then launch EVE. Orbital creates this profile alongside your existing one. If the recovered name is missing from the list, try fully quitting and reopening the launcher, then check **Choose Profile** again.
 
+![EVE launcher guide with arrow 1 pointing to Settings and arrow 2 pointing to the Choose Profile dropdown](assets/launcher-choose-profile.jpg)
+
+*Launcher guide: the example shows Default. After restoring a layout, select the recovered profile named by Orbital.*
+
 **To use restored overview exports**, import the files from inside EVE. Orbital puts them in `Documents\EVE\Overview` and saves a numbered copy if a filename is already taken. For an overview-only restore, skip the launcher step.
 
 ## Common questions
