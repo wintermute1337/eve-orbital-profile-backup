@@ -1,4 +1,4 @@
-# Orbital for EVE Online
+# Orbital: EVE Layout Backup
 
 Back up your EVE layout and exported overviews on your Windows PC. From the maker of [CaldariFW.com](https://caldarifw.com).
 

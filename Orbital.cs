@@ -7,6 +7,9 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using System.Windows.Forms;
 
+[assembly: System.Reflection.AssemblyProduct(Orbital.AppTitle)]
+[assembly: System.Reflection.AssemblyTitle(Orbital.AppTitle)]
+
 internal static class Snapshots
 {
     // Copy only top-level client settings or explicitly exported overview files.
@@ -114,6 +117,8 @@ internal static class Snapshots
 
 internal sealed class Orbital : Form
 {
+    internal const string AppTitle = "Orbital: EVE Layout Backup";
+
     static string ServerName(string path)
     {
         string install = Path.GetFileName(Path.GetDirectoryName(path));
@@ -175,7 +180,7 @@ internal sealed class Orbital : Form
 
     Orbital()
     {
-        Text = "Orbital | EVE layout backups";
+        Text = AppTitle;
         Icon = Icon.ExtractAssociatedIcon(Application.ExecutablePath);
         Font = new Font("Segoe UI", 10);
         BackColor = Canvas;
@@ -204,13 +209,13 @@ internal sealed class Orbital : Form
             g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
             g.DrawImage(headerLogo, new Rectangle(0, 5, 54, 54));
         };
-        header.Controls.Add(new Label { Text = "Orbital", AutoSize = true, Location = new Point(62, 0), Font = new Font("Segoe UI", 22, FontStyle.Bold) });
-        header.Controls.Add(new Label { Text = "EVE layout backups", AutoSize = true, ForeColor = Muted, Location = new Point(65, 41) });
+        header.Controls.Add(new Label { Text = AppTitle, AutoSize = true, Location = new Point(62, 0), Font = new Font("Segoe UI", 17, FontStyle.Bold) });
+        header.Controls.Add(new Label { Text = "Layouts and exported overviews", AutoSize = true, ForeColor = Muted, Location = new Point(65, 41) });
         var about = new LinkLabel { Text = "About", AutoSize = true, LinkColor = Accent, ActiveLinkColor = Ink,
-            AccessibleName = "About Orbital" };
+            AccessibleName = "About " + AppTitle };
         header.Controls.Add(about);
         var readme = new Button { Text = "README", AutoSize = true, FlatStyle = FlatStyle.Flat,
-            ForeColor = Accent, AccessibleName = "Open Orbital README on GitHub" };
+            ForeColor = Accent, AccessibleName = "Open " + AppTitle + " README on GitHub" };
         readme.Click += delegate {
             Run(delegate { System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(
                 "https://github.com/wintermute1337/eve-orbital-profile-backup#readme") { UseShellExecute = true }); });
@@ -280,7 +285,7 @@ internal sealed class Orbital : Form
 
     void ShowAbout()
     {
-        using (var dialog = new Form { Text = "About Orbital", Icon = this.Icon, Font = Font, BackColor = Canvas, ForeColor = Ink,
+        using (var dialog = new Form { Text = "About " + AppTitle, Icon = this.Icon, Font = Font, BackColor = Canvas, ForeColor = Ink,
             StartPosition = FormStartPosition.CenterParent, FormBorderStyle = FormBorderStyle.FixedDialog,
             MaximizeBox = false, MinimizeBox = false, ShowInTaskbar = false, ClientSize = new Size(320, 96) }) {
             const string prefix = "From the maker of ";
@@ -295,7 +300,7 @@ internal sealed class Orbital : Form
                 ActiveLinkColor = Ink, Location = new Point(20, 54) };
             license.LinkClicked += delegate {
                 using (var reader = new StreamReader(typeof(Orbital).Assembly.GetManifestResourceStream("LICENSE")))
-                    MessageBox.Show(dialog, reader.ReadToEnd(), "Orbital MIT License", MessageBoxButtons.OK);
+                    MessageBox.Show(dialog, reader.ReadToEnd(), AppTitle + " - MIT License", MessageBoxButtons.OK);
             };
             dialog.Controls.Add(license);
             dialog.ShowDialog(this);
@@ -330,7 +335,7 @@ internal sealed class Orbital : Form
     void Run(Action action)
     {
         try { action(); }
-        catch (Exception e) { status.Text = e.Message; MessageBox.Show(this, e.Message, "Orbital"); }
+        catch (Exception e) { status.Text = e.Message; MessageBox.Show(this, e.Message, AppTitle); }
     }
 
     void AddButton(Control parent, Button button, string title, Action action, bool primary)

@@ -1,0 +1,1 @@
+Use **Orbital: EVE Layout Backup** as the product name in the app, documentation, site copy, and releases. Use **Orbital** as the short name after the first mention. Preserve the executable name and existing backup paths for compatibility.

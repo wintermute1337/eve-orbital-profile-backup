@@ -1,4 +1,4 @@
-name: Build and verify Orbital
+name: "Build and verify Orbital: EVE Layout Backup"
 on:
   push:
     branches: ['**']
@@ -38,4 +38,4 @@ jobs:
         run: |
           $digest = (Get-FileHash out/Orbital.exe -Algorithm SHA256).Hash.ToLowerInvariant()
           "$digest  Orbital.exe" | Set-Content out/SHA256SUMS.txt -Encoding ascii
-          gh release create "$env:GITHUB_REF_NAME" out/Orbital.exe out/SHA256SUMS.txt --verify-tag --generate-notes
+          gh release create "$env:GITHUB_REF_NAME" out/Orbital.exe out/SHA256SUMS.txt --verify-tag --title "Orbital: EVE Layout Backup $env:GITHUB_REF_NAME" --generate-notes
