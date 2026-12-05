@@ -191,11 +191,18 @@ internal sealed class Orbital : Form
         Controls.Add(panel);
 
         var header = new Panel { Dock = DockStyle.Fill };
+        Bitmap headerLogo;
+        using (var stream = typeof(Orbital).Assembly.GetManifestResourceStream("OrbitalHeader"))
+        using (var original = Image.FromStream(stream))
+            headerLogo = new Bitmap(original);
+        header.Disposed += delegate { headerLogo.Dispose(); };
         header.Paint += delegate(object sender, PaintEventArgs e) {
             var g = e.Graphics;
             using (var line = new Pen(Color.FromArgb(68, 78, 78)))
                 g.DrawLine(line, 0, header.Height - 3, header.Width, header.Height - 3);
-            if (Icon != null) g.DrawIcon(Icon, new Rectangle(0, 5, 54, 54));
+            g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+            g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
+            g.DrawImage(headerLogo, new Rectangle(0, 5, 54, 54));
         };
         header.Controls.Add(new Label { Text = "Orbital", AutoSize = true, Location = new Point(62, 0), Font = new Font("Segoe UI", 22, FontStyle.Bold) });
         header.Controls.Add(new Label { Text = "EVE layout backups", AutoSize = true, ForeColor = Muted, Location = new Point(65, 41) });
