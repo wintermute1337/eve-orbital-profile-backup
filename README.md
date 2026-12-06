@@ -21,6 +21,8 @@ Download **Orbital.exe** using the link above and open it on your Windows PC.
 
 Choose **Preview layout** for a launcher profile or **Preview ZIP...** for an existing backup. Select a character and a saved layout size to see where EVE remembers its windows. Click a window in the list to highlight it on the map.
 
+![Orbital layout preview demo showing window selections, chat visibility, and the Neocom guide](assets/orbital-layout-preview.gif)
+
 - **Chat windows** appear in blue. **Show chat windows** turns them on or off in both the map and the list. “Chat stack 123 (2 tabs)” means two saved chat tabs share one window. The checkbox only changes the preview.
 - **Neocom guide** marks the left edge of the screen. Move the illustrated sidebar to the right or turn it off to match how you play.
 - **Layout size** uses EVE’s UI units. When the saved display settings match, Orbital also shows the resolution in pixels and the UI scale.
@@ -43,7 +45,11 @@ Each ZIP combines two sources: the **one launcher profile you select** and the *
 
 ## Restore a backup
 
-Click **Restore backup**, choose your dated ZIP, review the destination, and confirm.
+If you have several backups, open **Preview ZIP...** and select a character. Look for a window you recognize. In the example below, **Overview 1** is selected in the list and highlighted at the upper right of the map.
+
+![Overview 1 selected in the HUD list and highlighted on the right side of the saved layout](assets/orbital-layout-preview.png)
+
+Once you recognize the layout, click **Continue to restore...**, review the destination, and confirm. If you already know which ZIP you want, choose **Restore backup** from the main window.
 
 **To use a restored layout**, select your account in the EVE launcher and open its **Settings** tab. Under **Choose Profile**, select the `Recovered_…` profile named in Orbital’s confirmation, then launch EVE. Orbital creates this profile alongside your existing one. If the recovered name is missing from the list, try fully quitting and reopening the launcher, then check **Choose Profile** again.
 
