@@ -1,0 +1,23 @@
+name: Publish verified Orbital executable
+on:
+  push:
+    branches: ['publish/orbital-v1.0.0']
+    paths: ['.github/workflows/publish-tested-build.yml']
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          ref: e1e3938313db31346a4e77c708b40bbeb7e43753
+          persist-credentials: false
+      - name: Verify and publish the tested download
+        working-directory: downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          echo '626b5b787561c1adaa35cec70e549a70caa5651b83954c705ae0869f7f85b602  Orbital.exe' | sha256sum --check
+          sha256sum --check SHA256SUMS.txt
+          gh release create v1.0.0 Orbital.exe SHA256SUMS.txt --repo wintermute1337/eve-orbital-profile-backup --target e1e3938313db31346a4e77c708b40bbeb7e43753 --title 'Orbital: EVE Layout Backup v1.0.0' --notes 'Download Orbital.exe for Windows. Back up your EVE layout and exported overviews, preview saved window positions and chat stacks, and restore a local backup.'
