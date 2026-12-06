@@ -2,7 +2,7 @@
 
 Back up your EVE layout and exported overviews on your Windows PC. From the maker of [CaldariFW.com](https://caldarifw.com).
 
-**[📥 Download Orbital.exe for Windows 📥](https://github.com/wintermute1337/eve-orbital-profile-backup/raw/main/downloads/Orbital.exe)**
+**[📥 Download Orbital.exe for Windows 📥](https://github.com/wintermute1337/eve-orbital-profile-backup/releases/latest/download/Orbital.exe)**
 
 ## Security checks
 
@@ -74,16 +74,15 @@ Application logic is in `Orbital.cs` and the local layout preview is in `LayoutP
 
 The build invokes the Windows .NET Framework compiler. Tests use temporary synthetic files for both supported snapshot types.
 
-## Verify a GitHub release
+## Verify the Windows download
 
-The included workflow builds and tests source on Windows. Pushing a version tag beginning with `v` to a public GitHub repository triggers a release with the executable, its SHA-256 checksum and a GitHub build provenance attestation. To verify a published binary, use the repository name shown below.
+Download `SHA256SUMS.txt` from the same [GitHub release](https://github.com/wintermute1337/eve-orbital-profile-backup/releases/latest) as `Orbital.exe`. In PowerShell, run the following command from the download folder and compare its output with the checksum in that file.
 
 ```powershell
-gh attestation verify .\Orbital.exe --repo wintermute1337/eve-orbital-profile-backup
 Get-FileHash .\Orbital.exe -Algorithm SHA256
 ```
 
-The attestation identifies the repository and workflow that produced the downloaded file. Compare the printed hash with the release's SHA256SUMS.txt. The executable has no Windows Authenticode publisher signature.
+The Windows executable is unsigned.
 
 ## License
 
