@@ -19,6 +19,18 @@ Extract the preview ZIP, then open `out\Orbital.exe`. If you downloaded the stan
 1. Close EVE and open Orbital. If you have several launcher profiles, choose the one you want to save. Orbital shows how many layout files and exported overviews it found.
 2. Click **Back up now**. Orbital saves a dated ZIP in your local Windows user folder. **Open backup folder** takes you directly to your copies.
 
+## Preview a layout
+
+**Availability:** The layout preview is in local testing. The current Windows download above is an earlier build.
+
+Choose **Preview layout** for a launcher profile or **Preview ZIP...** for an existing backup. Select a character and a saved layout size to see where EVE remembers its windows. Click a window in the list to highlight it on the map.
+
+- **Chat windows** appear in blue. **Show chat windows** turns them on or off in both the map and the list. “Chat stack 123 (2 tabs)” means two saved chat tabs share one window. The checkbox only changes the preview.
+- **Neocom guide** marks the left edge of the screen. Move the illustrated sidebar to the right or turn it off to match how you play.
+- **Layout size** uses EVE’s UI units. When the saved display settings match, Orbital also shows the resolution in pixels and the UI scale.
+
+EVE remembers some closed windows, so the map can include windows that were open at different times. Overview-only backups have no window positions to draw. When you recognize the ZIP you want, **Continue to restore...** opens the restore confirmation.
+
 ## What does Orbital save?
 
 Each ZIP combines two sources: the **one launcher profile you select** and the **overview exports already in this Windows user's Documents folder**. The file list in Orbital shows what will go into the backup.
