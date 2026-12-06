@@ -235,6 +235,14 @@ internal sealed class Orbital : Form
         refresh.AccessibleName = "Refresh available sources";
         refresh.Click += delegate { Run(Discover); };
         sourceBar.Controls.Add(refresh);
+        var previewSaved = new Button { Text = "Preview ZIP...", Dock = DockStyle.Right, Width = 108, FlatStyle = FlatStyle.Flat };
+        previewSaved.FlatAppearance.BorderSize = 0;
+        previewSaved.Click += delegate { Run(PreviewZip); };
+        sourceBar.Controls.Add(previewSaved);
+        var previewLive = new Button { Text = "Preview layout", Dock = DockStyle.Right, Width = 124, FlatStyle = FlatStyle.Flat };
+        previewLive.FlatAppearance.BorderSize = 0;
+        previewLive.Click += delegate { Run(PreviewLive); };
+        sourceBar.Controls.Add(previewLive);
         panel.Controls.Add(sourceBar);
         sources.FlatStyle = FlatStyle.Flat;
         sources.BackColor = Surface;
@@ -374,6 +382,29 @@ internal sealed class Orbital : Form
         status.Text = "Saved at " + DateTime.Now.ToShortTimeString() + ". Choose Open backup folder to see your ZIP.";
     }
 
+    void PreviewLive()
+    {
+        var names = Overview || SelectedPath.Length == 0 ? new string[0] : Snapshots.Files(SelectedPath,false)
+            .Select(Path.GetFileName).Where(n => LayoutPreview.IsCharacter(n) || SavedDisplay.IsSettingsFile(n)).ToArray();
+        using (var dialog = new LayoutPreview(Path.GetFileName(SelectedPath), names,
+            name => File.OpenRead(Path.Combine(SelectedPath,name)))) dialog.ShowDialog(this);
+    }
+
+    void PreviewZip()
+    {
+        using (var pick = new OpenFileDialog { Title = "Preview a backup", InitialDirectory = backups, Filter = "Orbital backup|*.zip" }) {
+            if (pick.ShowDialog(this) != DialogResult.OK) return;
+            using (var stream = File.OpenRead(pick.FileName))
+            using (var archive = new ZipArchive(stream)) {
+                var names = Snapshots.Inspect(archive).Where(n => n.StartsWith("profile/")).Select(Path.GetFileName)
+                    .Where(n => LayoutPreview.IsCharacter(n) || SavedDisplay.IsSettingsFile(n)).ToArray();
+                using (var dialog = new LayoutPreview(Path.GetFileName(pick.FileName), names,
+                    name => archive.GetEntry("profile/" + name).Open(), true))
+                    if (dialog.ShowDialog(this) == DialogResult.OK) ConfirmRestore(archive);
+            }
+        }
+    }
+
     void Recover()
     {
         Directory.CreateDirectory(backups);
@@ -381,36 +412,41 @@ internal sealed class Orbital : Form
             if (pick.ShowDialog(this) != DialogResult.OK) return;
             using (var stream = File.OpenRead(pick.FileName))
             using (var archive = new ZipArchive(stream)) {
-                var names = Snapshots.Inspect(archive);
-                int layouts = names.Count(n => n.StartsWith("profile/"));
-                int overviews = names.Length - layouts;
-                string profileName = "Recovered_" + DateTime.Now.ToString("yyyyMMdd_HHmmss");
-                string target = null;
-                string preview = "";
-                if (layouts > 0) {
-                    if (Overview || sources.SelectedIndex < 0)
-                        throw new IOException("Open EVE once on this PC, close it, then click Refresh to find its settings.");
-                    target = Path.Combine(Path.GetDirectoryName(SelectedPath), "settings_" + profileName);
-                    preview = "Create a new launcher profile named " + profileName + " beside " + ProfileLabel(SelectedPath) + ".";
-                    preview += names.Contains("profile/core_public_.yaml", StringComparer.OrdinalIgnoreCase)
-                        ? "\n\nThis backup includes core_public_.yaml with saved client preferences."
-                        : "\n\nThis backup has no core_public_.yaml. It may be an older backup or the source profile may lack that file.";
-                    preview += " For the closest window placement, use the original game window size and UI scale, especially on a different monitor.";
-                }
-                if (overviews > 0) preview += "\nRestore " + overviews + " overview exports to Documents\\EVE\\Overview. Existing files are kept.";
-                if (MessageBox.Show(this, preview.Trim(), "Restore backup?", MessageBoxButtons.OKCancel) != DialogResult.OK) return;
-                Snapshots.Restore(archive, target, exports);
-                Discover();
-                string next = layouts > 0
-                    ? "In the EVE launcher, select your account and open its Settings tab. Under Choose Profile, select "
-                        + profileName + ", then launch EVE.\n\nIf the profile is missing, try fully quitting and reopening the launcher."
-                    : "For this overview-only restore, skip the launcher step.";
-                if (overviews > 0) next += "\n\nImport the restored overview exports from inside EVE.";
-                status.Text = "Backup restored.";
-                MessageBox.Show(this, next.Trim(), "Backup restored");
+                ConfirmRestore(archive);
             }
         }
     }
+    void ConfirmRestore(ZipArchive archive)
+    {
+        var names = Snapshots.Inspect(archive);
+        int layouts = names.Count(n => n.StartsWith("profile/"));
+        int overviews = names.Length - layouts;
+        string profileName = "Recovered_" + DateTime.Now.ToString("yyyyMMdd_HHmmss");
+        string target = null;
+        string preview = "";
+        if (layouts > 0) {
+            if (Overview || sources.SelectedIndex < 0)
+                throw new IOException("Open EVE once on this PC, close it, then click Refresh to find its settings.");
+            target = Path.Combine(Path.GetDirectoryName(SelectedPath), "settings_" + profileName);
+            preview = "Create a new launcher profile named " + profileName + " beside " + ProfileLabel(SelectedPath) + ".";
+            preview += names.Any(n => n.StartsWith("profile/") && SavedDisplay.IsSettingsFile(Path.GetFileName(n)))
+                ? "\n\nThis backup includes saved client display preferences."
+                : "\n\nThis backup has no saved public display preferences file. It may be an older backup or the source profile may lack that file.";
+            preview += " For the closest window placement, use the original game window size and UI scale, especially on a different monitor.";
+        }
+        if (overviews > 0) preview += "\nRestore " + overviews + " overview exports to Documents\\EVE\\Overview. Existing files are kept.";
+        if (MessageBox.Show(this, preview.Trim(), "Restore backup?", MessageBoxButtons.OKCancel) != DialogResult.OK) return;
+        Snapshots.Restore(archive, target, exports);
+        Discover();
+        string next = layouts > 0
+            ? "In the EVE launcher, select your account and open its Settings tab. Under Choose Profile, select "
+                + profileName + ", then launch EVE.\n\nIf the profile is missing, try fully quitting and reopening the launcher."
+            : "For this overview-only restore, skip the launcher step.";
+        if (overviews > 0) next += "\n\nImport the restored overview exports from inside EVE.";
+        status.Text = "Backup restored.";
+        MessageBox.Show(this, next.Trim(), "Backup restored");
+    }
+
     [STAThread] static void Main()
     {
         Application.EnableVisualStyles();
